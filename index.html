@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logan Klein</title>
+<meta name="description" content="Logan Klein, computer science student at NC State working where security meets data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --surface: #F3F3F3;
+    --ink: #000000;
+    --muted: #545454;
+    --rule: #D9D9D9;
+    --marker: #CC0000;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #000000;
+      --surface: #1A1A1A;
+      --ink: #FFFFFF;
+      --muted: #B5B5B5;
+      --rule: #333333;
+      --marker: #E8392F;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #000000;
+    --surface: #1A1A1A;
+    --ink: #FFFFFF;
+    --muted: #B5B5B5;
+    --rule: #333333;
+    --marker: #E8392F;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  body::before { content: ""; display: block; height: 6px; background: var(--marker); }
+
+  a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--marker); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 3px; }
+  a:focus-visible { outline: 2px solid var(--marker); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.9rem; font-family: var(--display); z-index: 10; }
+  .skip:focus { top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+
+  .page { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding: clamp(3rem, 11vh, 7.5rem) 0 3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 760;
+    font-variation-settings: "wdth" 75;
+    font-size: clamp(3.4rem, 13vw, 9rem);
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+  }
+  .lead { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.45; max-width: 34ch; }
+  .facts { margin: 1.1rem 0 0; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-family: var(--display); font-weight: 600; }
+
+  .now {
+    background: var(--surface);
+    border-left: 3px solid var(--marker);
+    padding: 1.35rem 1.5rem 1.45rem;
+    align-self: end;
+  }
+  .now h2 { margin: 0; font-family: var(--display); font-size: 1.05rem; font-weight: 680; }
+  .now time { display: block; color: var(--muted); font-size: 0.95rem; margin-bottom: 0.7rem; }
+  .now ul { margin: 0; padding-left: 1.1rem; font-size: 1rem; line-height: 1.5; }
+  .now li + li { margin-top: 0.55rem; }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  }
+
+  /* Body layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .rail { padding: 1.5rem 0 0; }
+  .rail ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin: 0; padding: 0; list-style: none; font-family: var(--display); font-weight: 600; font-size: 1rem; }
+  .rail a { text-decoration: none; color: var(--muted); }
+  .rail a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--marker); }
+
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 12rem minmax(0, 40rem); column-gap: clamp(2rem, 6vw, 6rem); }
+    .rail { padding: 0; }
+    .rail nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-top: 3.5rem; }
+    .rail ul { flex-direction: column; gap: 0.6rem; }
+  }
+
+  main section { padding: 3.25rem 0; }
+  main section + section { border-top: 1px solid var(--rule); }
+  main h2 { margin: 0 0 1.6rem; font-family: var(--display); font-weight: 700; font-variation-settings: "wdth" 85; font-size: clamp(1.7rem, 3vw, 2.1rem); line-height: 1.1; letter-spacing: -0.01em; }
+  main h3 { margin: 0; font-family: var(--display); font-weight: 650; font-size: 1.4rem; line-height: 1.2; }
+  main p { margin: 0.6rem 0 0; }
+  .intro { margin: -0.6rem 0 2rem; color: var(--muted); }
+
+  /* Project entries */
+  .entry { margin: 0 0 2.6rem; }
+  .entry:last-of-type { margin-bottom: 0; }
+  .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+  .status { font-family: var(--display); font-size: 0.95rem; font-weight: 550; color: var(--muted); margin: 0; }
+  .status.progress::before {
+    content: ""; display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%;
+    border: 2px solid var(--marker); margin-right: 0.45em; vertical-align: 0.02em;
+  }
+  .stack { font-style: italic; color: var(--muted); }
+
+  .earlier { margin-top: 3rem; padding-top: 1.8rem; border-top: 1px dashed var(--rule); }
+  .earlier h3 { font-size: 1.15rem; }
+  .earlier dl { margin: 1rem 0 0; }
+  .earlier dt { font-family: var(--display); font-weight: 650; font-size: 1.1rem; margin-top: 1.3rem; }
+  .earlier dt:first-child { margin-top: 0; }
+  .earlier dd { margin: 0.25rem 0 0; }
+
+  /* Experience */
+  .job { margin: 0 0 2.2rem; }
+  .job:last-child { margin-bottom: 0; }
+  .role { color: var(--muted); margin-top: 0.15rem; }
+
+  /* Skills */
+  .skills { margin: 0; }
+  .skills div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; padding: 0.75rem 0; }
+  .skills div + div { border-top: 1px solid var(--rule); }
+  .skills dt { font-family: var(--display); font-weight: 650; }
+  .skills dd { margin: 0; }
+  @media (min-width: 600px) { .skills div { grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; } }
+
+  /* Contact */
+  .email { display: inline-block; margin-top: 1rem; font-family: var(--display); font-weight: 680; font-variation-settings: "wdth" 85; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.15; overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.6rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="hero">
+    <h1>Logan Klein</h1>
+
+    <div>
+      <p class="lead">I study computer science at NC State with a focus on cyber security. Most of what I build sits where security meets data: sorting real threats from noise, and showing the evidence behind each call.</p>
+      <p class="facts">Graduating December 2027. Based in Raleigh, North Carolina.</p>
+      <ul class="links">
+        <li><a href="mailto:Lnklein@ncsu.edu">Email</a></li>
+        <li><a href="https://github.com/Logank0704">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/logan-klein0704/">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <aside class="now" aria-labelledby="now-title">
+      <h2 id="now-title">Right now</h2>
+      <time datetime="2026-10">October 2026</time>
+      <ul>
+        <li>Building a patch-prioritization tool, a prompt-injection test lab for AI agents, and a dashboard on how fast known vulnerabilities get exploited.</li>
+        <li>Working with my Data Analytics Club team on a semester project built from the City of Raleigh's open data.</li>
+        <li>Applying for summer 2027 internships in security operations, risk and compliance, and security data analysis.</li>
+      </ul>
+    </aside>
+  </header>
+
+  <div class="layout">
+    <div class="rail">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main">
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <p class="intro">What I'm building now, all working with real vulnerability data or real attack techniques.</p>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Vulnerability Remediation Optimizer</h3>
+            <p class="status progress">In progress</p>
+          </div>
+          <p>A tool I'm building to help decide what to patch first. It works from real data in CISA's Known Exploited Vulnerabilities catalog and the National Vulnerability Database, ranking issues by how exploitable and how severe they are so a security team can start with the riskiest ones.</p>
+          <p class="stack">Python, CISA KEV, NVD, built with Claude Code</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>AgentRisk Lab</h3>
+            <p class="status progress">In progress</p>
+          </div>
+          <p>A sandboxed experiment I'm building to run prompt-injection attacks against AI agents, documenting the attack vectors I find and the mitigations for each. It's a small study of a security problem that's still new.</p>
+          <p class="stack">AI agent security research</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Vulnerability Trends Dashboard</h3>
+            <p class="status progress">In progress</p>
+          </div>
+          <p>An analysis of CISA and NVD data asking two questions: which vendors show up most among exploited vulnerabilities, and how long it takes to go from public disclosure to active exploitation. The answers will be charted and written up in plain language.</p>
+          <p class="stack">Python, pandas, Seaborn</p>
+        </article>
+
+        <div class="earlier">
+          <h3>Earlier work, 2025</h3>
+          <dl>
+            <dt>Encrypted File Manager</dt>
+            <dd>Secure file storage and retrieval with AES-256 encryption and custom authentication. Java Spring Boot backend and Python encryption scripts, deployed with Docker and MinIO for S3-compatible storage.</dd>
+            <dt>VigilAI</dt>
+            <dd>A tool for spotting and limiting risky AI use inside an organization, with automated risk scoring, policy enforcement, and redaction. Node.js, FastAPI, PostgreSQL, and OpenAI APIs, with JWT authentication and role-based access.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+
+        <div class="job">
+          <h3>Summer Ventures NCSSM at Appalachian State University</h3>
+          <p class="role">Student Life Instructor and STEM Mentor, Boone, North Carolina. July 2025 and July 2026.</p>
+          <p>Helped run residential life for a four-week program where high school students complete college-level research with professors. I mentored students through research paper writing and project completion, and ran academic activities.</p>
+        </div>
+
+        <div class="job">
+          <h3>Pinehurst Country Club</h3>
+          <p class="role">Outside Operations, Courses 8 and 9, Pinehurst, North Carolina. Summers 2024 and 2025.</p>
+          <p>Delivered guest service to more than 200 members a day across two courses.</p>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <h3>North Carolina State University</h3>
+        <p class="role">Raleigh, North Carolina. Graduating December 2027.</p>
+        <p>B.S. in Computer Science with a focus in cyber security. Minors in business administration and statistics.</p>
+        <p>Member of the Data Analytics Club. This semester our team of six is building a project from the City of Raleigh's open data portal.</p>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Python, Java, SQL, C, JavaScript and TypeScript</dd></div>
+          <div><dt>Tools</dt><dd>Spring Boot, Node.js, React, Docker, Git and GitHub</dd></div>
+          <div><dt>Security</dt><dd>Authentication and encryption (AES), secure API design, access control</dd></div>
+        </dl>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Email is the fastest way to reach me. If you'd like my résumé, ask and I'll send the current version.</p>
+        <a class="email" href="mailto:Lnklein@ncsu.edu">Lnklein@ncsu.edu</a>
+        <ul class="links">
+          <li><a href="https://github.com/Logank0704">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/logan-klein0704/">LinkedIn</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>Logan Klein. Last updated October 2026.</p>
+  </footer>
+
+</div>
+</body>
+</html>

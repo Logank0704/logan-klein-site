@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long until a vulnerability is listed as exploited? · Logan Klein</title>
+<meta name="description" content="Time from CVE publication to CISA KEV listing, by year and vendor, with bootstrap confidence intervals.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem}
+ .sw{width:1.6rem;height:0;border-top:3px solid;display:inline-block}
+ .chart svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="https://github.com/Logank0704/kev-time-to-listing">Code on GitHub</a><span class="links"><a href="/">Logan Klein</a></span></div>
+
+  <h1>How long until a vulnerability is listed as exploited?</h1>
+  <p class="lede">Days between a CVE's publication and its addition to CISA's Known Exploited Vulnerabilities catalog, across <span id="n">…</span> entries.</p>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section class="block">
+    <h2>Share listed by days after publication</h2>
+    <p class="muted">Each line is the cumulative share of a year's listings that had been added by day <i>x</i>. Hover to read values.</p>
+    <div class="controls legend" id="legend" role="group" aria-label="Show cohorts"></div>
+    <div class="chart" id="c1"><div class="tip" id="tip1"></div></div>
+    <p class="notes">2021 and 2022 are off by default: the catalog launched in November 2021 with a backlog of older CVEs, which inflates their lags.</p>
+  </section>
+
+  <section class="block">
+    <h2>Median lag by vendor, since 2023</h2>
+    <p class="muted">Dot is the median, bar is a 95% bootstrap interval. Vendors with at least 15 listings.</p>
+    <div class="chart" id="c2"><div class="tip" id="tip2"></div></div>
+  </section>
+
+  <section class="block">
+    <h2>Reading this honestly</h2>
+    <div class="panel"><ul class="notes" style="margin:0;padding-left:1.1rem">
+      <li><b>Only listed CVEs are in the data.</b> This is time-to-listing among CVEs that got listed. It is not the chance a given CVE is ever exploited, and it is not Kaplan-Meier survival.</li>
+      <li><b>Listing is not first exploitation.</b> The catalog records when CISA added a CVE, which can be well after attacks began.</li>
+      <li><b>Zero means same day or earlier.</b> <span id="neg">…</span> entries were listed before the CVE's recorded publish date; I set those to 0.</li>
+      <li><b>Ransomware-linked CVEs were not listed faster.</b> <span id="rw">…</span></li>
+    </ul></div>
+  </section>
+
+  <footer>Data: CISA Known Exploited Vulnerabilities (catalog 2026.11.27) joined with CVE publish dates from CVEProject/cvelistV5. Analysis in Python (pandas, SciPy); charts are plain SVG. Built by Logan Klein.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

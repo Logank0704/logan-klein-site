@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injury Ripple · who gains when a player sits · Logan Klein</title>
+<meta name="description" content="Pick any upcoming NBA game and who is out. See where the minutes, points, rebounds and assists go on both teams.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ select,input[type=number]{font:inherit;font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:.4rem .5rem;max-width:100%}
+ input[type=number]{width:4.2rem}
+ .game{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+ .game select{min-width:min(22rem,100%)}
+ .teams>*{min-width:0}
+ #tables>div{overflow-x:auto}
+ .teams{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+ @media (max-width:52rem){.teams{grid-template-columns:1fr}}
+ .team h2{display:flex;align-items:center;gap:.55rem}
+ .chip-team{display:inline-block;width:.9rem;height:.9rem}
+ .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+ .chips button{background:transparent;color:var(--ink);border:1.5px solid var(--rule);padding:.3rem .55rem;font-weight:600;font-size:.9rem}
+ .chips button small{color:var(--muted);font-weight:500;margin-left:.25rem}
+ .chips button[aria-pressed=true]{background:var(--marker);border-color:var(--marker);color:#fff}
+ .chips button[aria-pressed=true] small{color:#fff}
+ .sankey svg,.bars svg,.cal svg{width:100%;height:auto;display:block}
+ .sankey text{font-size:12px}
+ .rows{width:100%;border-collapse:collapse;font-family:var(--display);font-size:.92rem}
+ .rows th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule);padding:.3rem .4rem;white-space:nowrap}
+ .rows td{padding:.34rem .4rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+ .rows td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rows .nm{font-weight:600}.rows .nm small{color:var(--muted);font-weight:500;margin-left:.3rem}
+ .barcell{width:34%;min-width:7rem}
+ .bar{display:flex;align-items:center;height:1rem;position:relative}
+ .bar i{display:block;height:100%}
+ .bar .zero{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--ink)}
+ .pos{color:var(--blue)}.neg{color:var(--marker)}
+ .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-family:var(--display);font-size:.88rem;color:var(--muted);margin:.4rem 0}
+ .legend i{display:inline-block;width:.9rem;height:.7rem;margin-right:.3rem;vertical-align:-1px}
+ .empty{padding:1.2rem;border:1.5px dashed var(--rule);color:var(--muted);text-align:center}
+ .wwo{display:grid;gap:.5rem;margin:.6rem 0}
+ .wwo div{background:var(--surface);padding:.6rem .8rem;font-size:.95rem}
+ .tabs{display:flex;gap:.4rem;margin:.6rem 0}
+ .tabs button{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+ .tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .weights{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+ .weights label{display:inline-flex;gap:.3rem;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="/#fun">All projects</a><span class="links"><a href="/draft-autopsy/">Draft Autopsy</a><a href="/trade-lab/">Trade Lab</a><a href="/">Logan Klein</a></span></div>
+
+  <h1>Injury Ripple</h1>
+  <p class="lede">Pick an upcoming NBA game and who is sitting. The tool shows who picks up the minutes and production on both teams, and what it is worth in fantasy points.</p>
+
+  <section class="block" style="border-top:0;padding-top:0">
+    <div class="game controls">
+      <label for="game">Game</label>
+      <select id="game" aria-label="Choose a game"></select>
+      <button class="ghost" id="reset" type="button">Clear outs</button>
+      <button class="ghost" id="share" type="button">Copy link</button>
+    </div>
+    <div class="teams" id="pickers"></div>
+  </section>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section class="block">
+    <h2>Where the minutes go</h2>
+    <p class="muted">Each ribbon is minutes that leave an absent player and land on a teammate. Ribbon width is proportional to minutes.</p>
+    <div class="teams" id="sankeys"></div>
+  </section>
+
+  <section class="block">
+    <h2>Who gains and who loses, in fantasy points</h2>
+    <div class="controls weights" id="weights"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>From own teammates being out</span><span><i style="background:var(--grey)"></i>From the opponent being short-handed</span></div>
+    <div class="teams" id="tables"></div>
+  </section>
+
+  <section class="block">
+    <h2>What the team does without them</h2>
+    <p class="muted">Team results in 2026-27 games the player missed, taken from box scores. Small samples, so treat them as context.</p>
+    <div class="teams" id="wwo"></div>
+  </section>
+
+  <section class="block">
+    <h2>How well does this work?</h2>
+    <p>The model was fit on 2025-26 and then tested on 2026-27 games it had never seen. Each dot groups players by predicted change; the closer to the diagonal, the better calibrated.</p>
+    <div class="tabs" id="caltabs" role="group" aria-label="Stat"></div>
+    <div class="teams">
+      <div class="cal chart" id="cal"></div>
+      <div id="gains"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Notes and limits</h2>
+    <ul class="notes">
+      <li><b>No live injury feed.</b> You choose who is out. Rosters are players who have appeared in a 2026-27 box score; data runs through <span id="asof"></span>.</li>
+      <li><b>Absences are inferred.</b> Box scores list only players who dressed, so a missed game is a team game inside a player's active window where he is not listed.</li>
+      <li><b>Minutes are the signal.</b> Points, rebounds and assists on a single night are noisy, so those deltas are averages over many similar situations, not predictions for one box score.</li>
+      <li><b>Baselines are healthy-roster averages</b>, so past injuries do not get counted twice.</li>
+      <li><b>One absent player</b> blends in what actually happened in those games, weighted by sample size. Several absences use the pooled model only.</li>
+      <li><b>Opponent effects are small</b> and shrunk toward zero unless clearly supported by the data.</li>
+    </ul>
+  </section>
+  <footer>Data: ESPN box scores via hoopR / sportsdataverse. Model code and tests are in the repository. Built with Claude Code.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

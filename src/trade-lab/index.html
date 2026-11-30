@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Lab · fantasy basketball trade fairness · Logan Klein</title>
+<meta name="description" content="Build a trade between two fantasy teams and see rest-of-season value, category rank changes and how fair it is, with uncertainty.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ select,input[type=number],textarea{font:inherit;font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:.4rem .5rem;max-width:100%}
+ input[type=number]{width:4.2rem}
+ textarea{width:100%;min-height:5.5rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;font-size:.85rem}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+ @media (max-width:52rem){.two{grid-template-columns:1fr}}
+ .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+ .chips button{background:transparent;color:var(--ink);border:1.5px solid var(--rule);padding:.3rem .55rem;font-weight:600;font-size:.9rem}
+ .chips button small{color:var(--muted);font-weight:500;margin-left:.3rem}
+ .chips button[aria-pressed=true]{background:var(--marker);border-color:var(--marker);color:#fff}
+ .chips button[aria-pressed=true] small{color:#fff}
+ .rows{width:100%;border-collapse:collapse;font-family:var(--display);font-size:.92rem}
+ .rows th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule);padding:.3rem .4rem;white-space:nowrap}
+ .rows td{padding:.34rem .4rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+ .rows td.n,.rows th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .nm{font-weight:600}.nm small{color:var(--muted);font-weight:500;margin-left:.3rem}
+ .pos{color:var(--blue)}.neg{color:var(--marker)}
+ .meter{position:relative;height:2.2rem;margin:1.6rem 0 .4rem;background:linear-gradient(90deg,var(--marker) 0,var(--marker) 12%,color-mix(in srgb,var(--marker) 35%,var(--paper)) 12%,color-mix(in srgb,var(--marker) 35%,var(--paper)) 30%,var(--surface) 30%,var(--surface) 70%,color-mix(in srgb,var(--blue) 35%,var(--paper)) 70%,color-mix(in srgb,var(--blue) 35%,var(--paper)) 88%,var(--blue) 88%)}
+ .meter i{position:absolute;top:-.5rem;bottom:-.5rem;width:4px;background:var(--ink);transform:translateX(-2px);transition:left .25s}
+ .meter span{position:absolute;top:2.4rem;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+ .verdict{font-family:var(--display);font-weight:760;font-variation-settings:"wdth" 85;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1;margin:.2rem 0}
+ .empty{padding:1.2rem;border:1.5px dashed var(--rule);color:var(--muted);text-align:center}
+ .warn{background:var(--surface);border-left:3px solid var(--marker);padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
+ .rk{font-family:var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .weights{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+ .weights label{display:inline-flex;gap:.3rem;align-items:center}
+ .hscroll{overflow-x:auto}
+ .chips .pk{display:inline-flex}
+ .chips .pk button+button{border-left:0;color:var(--muted);padding:.3rem .5rem}
+ .pickadd{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;width:100%;margin-top:.2rem}
+ .pickadd select{padding:.3rem .4rem;font-size:.88rem}
+ .pickadd button{padding:.3rem .6rem;font-size:.88rem}
+ #pickset{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;font-size:.92rem;margin-top:.8rem}
+ #pickset label{display:inline-flex;gap:.3rem;align-items:center}
+ #pickset input{width:3.6rem}
+ .swap{font-family:var(--display);font-weight:700;color:var(--muted);align-self:center;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="/#fun">All projects</a><span class="links"><a href="/injury-ripple/">Injury Ripple</a><a href="/draft-autopsy/">Draft Autopsy</a><a href="/">Logan Klein</a></span></div>
+
+  <h1>Trade Lab</h1>
+  <p class="lede">Pick two teams and the players and future draft picks that move. The tool projects the rest of the season, shows who wins on market value and who wins on team fit, and says how sure it is.</p>
+
+  <section class="block" style="border-top:0;padding-top:0">
+    <div class="two">
+      <div>
+        <label for="csv" class="muted" style="font-family:var(--display);font-weight:600">League rosters (CSV: team,player, one per line)</label>
+        <textarea id="csv" spellcheck="false" placeholder="team,player&#10;Team A,Nikola Jokic&#10;Team B,Luka Doncic"></textarea>
+        <div class="controls">
+          <button id="load" type="button">Load rosters</button>
+          <button class="ghost" id="demo" type="button">Use demo league</button>
+          <button class="ghost" id="fromDraft" type="button" hidden>Use my Draft Autopsy league</button>
+        </div>
+      </div>
+      <div>
+        <div class="controls weights" id="settings"></div>
+        <div class="controls weights" id="weights"></div>
+        <div class="controls weights" id="pickset"></div>
+        <div id="warn"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Build the trade</h2>
+    <div class="two">
+      <div><div class="controls"><label for="teamA">Team A sends</label><select id="teamA"></select></div><div class="chips" id="chipsA"></div></div>
+      <div><div class="controls"><label for="teamB">Team B sends</label><select id="teamB"></select></div><div class="chips" id="chipsB"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="result" aria-live="polite"></section>
+
+  <section class="block">
+    <h2>How the projections work</h2>
+    <ul class="notes" id="how"></ul>
+  </section>
+  <footer>Data: ESPN box scores via hoopR / sportsdataverse. Built with Claude Code.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

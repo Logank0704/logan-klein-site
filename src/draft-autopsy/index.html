@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft Autopsy · fantasy basketball draft review · Logan Klein</title>
+<meta name="description" content="Paste your fantasy basketball draft and see who was a steal, who was a bust, and how every team's draft actually turned out.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ select,input[type=number],textarea{font:inherit;font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:.4rem .5rem;max-width:100%}
+ input[type=number]{width:4.2rem}
+ textarea{width:100%;min-height:7rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;font-size:.85rem}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+ @media (max-width:52rem){.two{grid-template-columns:1fr}}
+ .chart svg{width:100%;height:auto;display:block}
+ .rows{width:100%;border-collapse:collapse;font-family:var(--display);font-size:.92rem}
+ .rows th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule);padding:.3rem .4rem;white-space:nowrap}
+ .rows td{padding:.34rem .4rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+ .rows td.n,.rows th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .rows tr.sel td{background:var(--surface)}
+ .rows tbody tr[data-team]{cursor:pointer}
+ .nm{font-weight:600}.nm small{color:var(--muted);font-weight:500;margin-left:.3rem}
+ .pos{color:var(--blue)}.neg{color:var(--marker)}
+ .dot{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-1px}
+ .grade{font-family:var(--display);font-weight:760;font-size:1.15rem}
+ .bar{display:flex;align-items:center;height:.9rem;background:var(--surface);position:relative;min-width:6rem}
+ .bar i{display:block;height:100%}
+ .heat{border-collapse:collapse;width:100%;font-family:var(--display);font-size:.8rem}
+ .heat td,.heat th{padding:0;text-align:center}
+ .heat th{font-weight:600;color:var(--muted);padding:.2rem .15rem;font-size:.78rem}
+ .heat th.t{text-align:left;padding-right:.6rem;white-space:nowrap;font-size:.88rem;color:var(--ink)}
+ .heat td div{height:1.9rem;line-height:1.9rem;margin:1px;font-variant-numeric:tabular-nums}
+ .warn{background:var(--surface);border-left:3px solid var(--marker);padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
+ .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-family:var(--display);font-size:.88rem;color:var(--muted);margin:.4rem 0}
+ .hscroll{overflow-x:auto}
+ .weights{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+ .weights label{display:inline-flex;gap:.3rem;align-items:center}
+ details{margin:.6rem 0}summary{cursor:pointer;font-family:var(--display);font-weight:600}
+ pre{background:var(--surface);padding:.7rem .9rem;overflow:auto;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="/#fun">All projects</a><span class="links"><a href="/injury-ripple/">Injury Ripple</a><a href="/trade-lab/">Trade Lab</a><a href="/">Logan Klein</a></span></div>
+
+  <h1>Draft Autopsy</h1>
+  <p class="lede">Paste your league's draft. Every pick is graded against what that pick slot should have returned, using this season's real production.</p>
+
+  <section class="block" style="border-top:0;padding-top:0">
+    <div class="two">
+      <div>
+        <label for="csv" class="muted" style="font-family:var(--display);font-weight:600">Draft results (CSV, one pick per line)</label>
+        <textarea id="csv" spellcheck="false" placeholder="pick,team,player&#10;1,Team A,Nikola Jokic&#10;2,Team B,Luka Doncic"></textarea>
+        <div class="controls">
+          <button id="run" type="button">Run autopsy</button>
+          <button class="ghost" id="demo" type="button">Use demo league</button>
+          <label class="btn ghost" style="padding:.5rem .9rem">Upload file<input id="file" type="file" accept=".csv,.txt,.tsv" hidden></label>
+        </div>
+        <details><summary>Accepted formats</summary>
+          <pre>pick,team,player
+1,Team A,Nikola Jokic
+
+round,pick,team,player      (overall pick in column 2)
+
+team,player                 (rows in draft order)</pre>
+          <p class="muted" style="font-size:.92rem">A header row is optional. Extra columns are ignored. Export your draft board from ESPN, Yahoo or Sleeper into a sheet and paste the columns here.</p></details>
+      </div>
+      <div>
+        <div class="controls weights" id="settings"></div>
+        <div class="weights controls" id="weights"></div>
+        <p class="muted" style="font-size:.95rem">Value is measured over the games each player has played. A first-round pick who missed two months shows up as a bust, because that is what it cost you.</p>
+        <div id="warn"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <section class="block">
+    <h2>Every pick: where it was taken vs. where the player finished</h2>
+    <p class="muted">Above the line is a steal (finished better than drafted), below is a bust. Click a team in the table to highlight it.</p>
+    <div class="chart" id="scatter"></div>
+  </section>
+
+  <section class="block">
+    <h2>Team report cards</h2>
+    <p class="muted">Grade is each team's total value over what its slots should have returned. "Left on the table" is the gap to the best team that could have been built from the same slots, given who was still on the board.</p>
+    <div class="hscroll"><table class="rows" id="teams"></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Round by round</h2>
+    <p class="muted">Value over expected for each team's pick in each round. Blue gained value, red lost it.</p>
+    <div class="hscroll" id="heat"></div>
+  </section>
+
+  <section class="block">
+    <h2>Biggest steals and busts</h2>
+    <div class="two"><div id="steals"></div><div id="busts"></div></div>
+  </section>
+
+  <section class="block">
+    <h2>Team detail</h2>
+    <div class="controls"><label for="teamSel">Team</label><select id="teamSel"></select></div>
+    <div class="hscroll"><table class="rows" id="detail"></table></div>
+  </section>
+
+  <section class="block">
+    <h2>Notes and limits</h2>
+    <ul class="notes">
+      <li><b>Expected value for a slot</b> is the value of the player who finished at that rank among players drafted in your league, so grades are specific to your league and sum to zero.</li>
+      <li><b>Team score</b> counts each team's best 10 players, a rough starting lineup. It ignores positions, trades, waivers and streaming.</li>
+      <li><b>9-category value</b> uses z-scores per game against a pool of players with 20+ minutes, with FG% and FT% weighted by volume, then scales by the share of games played.</li>
+      <li><b>Season so far</b> is 2026-27 through <span id="asof"></span>. Switch to 2025-26 for a full-season view.</li>
+      <li><b>The demo league is invented.</b> It is a snake draft ordered by last season's production plus noise, for trying the tool. Names that do not match a player are listed, not guessed.</li>
+    </ul>
+  </section>
+  <footer>Data: ESPN box scores via hoopR / sportsdataverse. Built with Claude Code.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

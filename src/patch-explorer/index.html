@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Budget Explorer · Logan Klein</title>
+<meta name="description" content="Drag a patching budget and watch three strategies choose which vulnerabilities to fix first.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ .chart svg{width:100%;height:auto;display:block}
+ .layout{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+ @media(min-width:900px){.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+ .seg{display:inline-flex;border:1.5px solid var(--ink)}
+ .seg button{background:transparent;color:var(--ink);padding:.45rem .8rem}
+ .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .row2{display:grid;gap:1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:1rem 0}
+ .row2 label{display:block;font-family:var(--display);font-weight:600;font-size:.95rem}
+ .row2 output{color:var(--marker);font-weight:700}
+ .list{max-height:30rem;overflow:auto;border:1px solid var(--rule)}
+ table{border-collapse:collapse;width:100%;font-size:.92rem}
+ th{position:sticky;top:0;background:var(--surface);text-align:left;font-family:var(--display);font-size:.8rem;padding:.45rem .6rem}
+ td{padding:.4rem .6rem;border-top:1px solid var(--rule);vertical-align:top}
+ tr.in td:first-child{box-shadow:inset 3px 0 var(--marker)}
+ tr.in{font-weight:600}
+ tr:not(.in){color:var(--muted)}
+ .kev{font-family:var(--display);font-size:.7rem;font-weight:700;background:var(--marker);color:#fff;padding:.05rem .35rem;margin-left:.4rem}
+ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .big{font-family:var(--display);font-weight:760;font-variation-settings:"wdth" 80;font-size:2rem;line-height:1}
+ .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1rem 0}
+ .cmp div{background:var(--paper);padding:.8rem .9rem;cursor:pointer}
+ .cmp div[aria-current=true]{box-shadow:inset 0 -3px var(--marker)}
+ .cmp small{display:block;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="https://github.com/Logank0704/patch-budget-explorer">Code on GitHub</a><span class="links"><a href="/">Logan Klein</a></span></div>
+  <h1>Patch Budget Explorer</h1>
+  <p class="lede">You can't patch everything. Set an effort budget and compare three ways to spend it.</p>
+
+  <div class="row2">
+    <label>Budget: <output id="bOut"></output> engineer-hours of patching<input id="budget" type="range" min="0" value="60" step="1"></label>
+    <label>Extra weight on known-exploited (KEV) findings: <output id="kOut"></output>×<input id="kev" type="range" min="1" max="8" step="0.5" value="3"></label>
+    <div><label>Fleet</label> <button class="ghost" id="reseed">New random fleet</button> <span class="muted" id="seedOut"></span></div>
+  </div>
+
+  <div class="cmp" id="cmp" role="tablist" aria-label="Strategy"></div>
+
+  <p id="insight" class="muted" aria-live="polite" style="margin:0 0 1.6rem"></p>
+
+  <div class="layout">
+    <section>
+      <h2>Risk removed as the budget grows</h2>
+      <p class="muted">Share of the fleet's total risk removed, by budget.</p>
+      <div class="chart" id="chart"></div>
+    </section>
+    <section>
+      <h2 id="listTitle">What gets patched</h2>
+      <p class="muted" id="listSub"></p>
+      <div class="list"><table><thead><tr><th>Finding</th><th class="n">Hours</th><th class="n">Risk</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <div class="panel"><ul class="notes" style="margin:0;padding-left:1.1rem">
+      <li><b>The fleet is synthetic.</b> 70 findings generated from a seed. The 14 tagged KEV use real CVE IDs from CISA's Known Exploited Vulnerabilities catalog, but their hosts, effort and exposure are made up.</li>
+      <li><b>Risk</b> = severity ÷ 10 × exposure (internet-facing 1.0, internal 0.5) × asset criticality (1–3) × the KEV weight if the finding is known to be exploited.</li>
+      <li><b>Severity first</b> patches the highest score until the hours run out. <b>Best value</b> ranks by risk removed per hour. <b>Optimal</b> solves the knapsack exactly with dynamic programming.</li>
+      <li>The model code is plain JavaScript with unit tests that check every strategy stays within budget and that optimal never loses.</li>
+    </ul></div>
+  </section>
+  <footer>Built by Logan Klein. Browser version of my Python Vulnerability Remediation Optimizer.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

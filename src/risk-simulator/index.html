@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber-Risk ROI Simulator · Logan Klein</title>
+<meta name="description" content="Switch security controls on and off and see how they change a company's yearly loss, using a Monte Carlo simulation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+ .chart svg{width:100%;height:auto;display:block}
+ .ctl{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1rem 0}
+ .ctl button{text-align:left;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:.7rem .8rem;line-height:1.3}
+ .ctl button b{display:block;font-size:.98rem}
+ .ctl button small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);margin-top:.2rem;font-size:.85rem}
+ .ctl button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ .ctl button[aria-pressed=true] small{color:var(--paper);opacity:.85}
+ .ctl button .c{float:right;font-weight:600}
+ .layout{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+ @media(min-width:900px){.layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+ .stat b{font-size:1.9rem}.stat .arrow{color:var(--muted);font-weight:500}
+ details{margin-top:1rem}summary{cursor:pointer;font-family:var(--display);font-weight:600}
+ table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:.6rem}th,td{padding:.4rem .5rem;text-align:left;border-top:1px solid var(--rule)}
+ input[type=number]{width:7.5rem;font:inherit;padding:.25rem .4rem;background:var(--paper);color:var(--ink);border:1px solid var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="https://github.com/Logank0704/cyber-risk-roi">Code on GitHub</a><span class="links"><a href="/">Logan Klein</a></span></div>
+  <h1>Cyber-Risk ROI Simulator</h1>
+  <p class="lede">Which security controls pay for themselves? Switch them on and see how a fictional company's yearly losses change.</p>
+
+  <div class="ctl" id="ctl" role="group" aria-label="Security controls"></div>
+  <div class="controls"><button class="ghost" id="best">Apply the best bundle</button><button class="ghost" id="clear">Clear all</button><span class="muted" id="bestNote"></span></div>
+
+  <div class="stats" id="stats" aria-live="polite"></div>
+
+  <div class="layout">
+    <section>
+      <h2>Chance of losing more than…</h2>
+      <p class="muted">Share of simulated years where total losses exceeded each amount.</p>
+      <div class="chart" id="chart"></div>
+    </section>
+    <section>
+      <h2>Each control on its own</h2>
+      <p class="muted">Yearly loss avoided minus what it costs.</p>
+      <div class="chart" id="bars"></div>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>Assumptions you can change</h2>
+    <details><summary>Edit scenario frequency and cost</summary>
+      <table><thead><tr><th>Scenario</th><th>Events per year</th><th>Typical cost per event</th></tr></thead><tbody id="assume"></tbody></table>
+    </details>
+    <div class="panel" style="margin-top:1rem"><ul class="notes" style="margin:0;padding-left:1.1rem">
+      <li><b>These inputs are illustrative, not measured.</b> The company is fictional, and the frequencies, costs and control effects are my own assumptions. Replace them with your own estimates before drawing conclusions.</li>
+      <li>Each year is simulated 10,000 times. Events per year follow a Poisson distribution and the cost of each event is lognormal, which gives the long right tail real losses have.</li>
+      <li>Every run reuses the same random draws, so differences come from the controls, not luck. Tests check the baseline against the analytic expected value.</li>
+      <li>"Best bundle" checks all 32 combinations of controls and keeps the one with the highest net benefit.</li>
+    </ul></div>
+  </section>
+  <footer>Built by Logan Klein. Plain JavaScript, no libraries.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

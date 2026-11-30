@@ -29,7 +29,7 @@ npm start     # serve src/ on http://localhost:8000
 The three NBA tools need their data files, which are generated rather than committed:
 ```bash
 pip install numpy pandas pyarrow scipy
-npm run build    # downloads hoopR box scores, builds src/lab and src/injury-ripple JSON, then updates the homepage
+npm run build    # installs the Python packages, downloads hoopR box scores, builds src/lab and src/injury-ripple JSON, then updates the homepage
 npm run test:lab # tests that use the generated data
 ```
 Deployed on Vercel with the same build command (see `vercel.json` and the project settings).

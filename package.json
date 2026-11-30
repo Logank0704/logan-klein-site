@@ -10,7 +10,8 @@
     "test:risk": "node tests/risk-simulator/sim.test.js",
     "test:lab": "node tests/autopsy.test.mjs && node tests/trade.test.mjs && node tests/ripple_parity.test.mjs",
     "data": "python3 pipeline/fetch_data.py && python3 pipeline/build_data.py && python3 pipeline/shard.py && python3 pipeline/calibrate_proj.py",
-    "build": "npm run data && node pipeline/make_site.mjs",
-    "start": "python3 -m http.server 8000 --directory src"
+    "build": "npm run deps && npm run data && node pipeline/make_site.mjs",
+    "start": "python3 -m http.server 8000 --directory src",
+    "deps": "pip3 install -q numpy pandas pyarrow scipy || pip3 install -q --break-system-packages numpy pandas pyarrow scipy"
   }
 }

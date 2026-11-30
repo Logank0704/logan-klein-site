@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draft Autopsy · fantasy basketball draft review · Logan Klein</title>
 <meta name="description" content="Paste your fantasy basketball draft and see who was a steal, who was a bust, and how every team's draft actually turned out.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%231d4ed8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
- select,input[type=number],textarea{font:inherit;font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:.4rem .5rem;max-width:100%}
+ select,input[type=number],textarea{font:inherit;font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:.4rem .5rem;max-width:100%}
  input[type=number]{width:4.2rem}
  textarea{width:100%;min-height:7rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;font-size:.85rem}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
  @media (max-width:52rem){.two{grid-template-columns:1fr}}
  .chart svg{width:100%;height:auto;display:block}
- .rows{width:100%;border-collapse:collapse;font-family:var(--display);font-size:.92rem}
+ .rows{width:100%;border-collapse:collapse;font-size:.92rem}
  .rows th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule);padding:.3rem .4rem;white-space:nowrap}
  .rows td{padding:.34rem .4rem;border-bottom:1px solid var(--rule);vertical-align:middle}
  .rows td.n,.rows th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -25,20 +25,20 @@
  .nm{font-weight:600}.nm small{color:var(--muted);font-weight:500;margin-left:.3rem}
  .pos{color:var(--blue)}.neg{color:var(--marker)}
  .dot{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-1px}
- .grade{font-family:var(--display);font-weight:760;font-size:1.15rem}
+ .grade{font-weight:760;font-size:1.15rem}
  .bar{display:flex;align-items:center;height:.9rem;background:var(--surface);position:relative;min-width:6rem}
  .bar i{display:block;height:100%}
- .heat{border-collapse:collapse;width:100%;font-family:var(--display);font-size:.8rem}
+ .heat{border-collapse:collapse;width:100%;font-size:.8rem}
  .heat td,.heat th{padding:0;text-align:center}
  .heat th{font-weight:600;color:var(--muted);padding:.2rem .15rem;font-size:.78rem}
  .heat th.t{text-align:left;padding-right:.6rem;white-space:nowrap;font-size:.88rem;color:var(--ink)}
  .heat td div{height:1.9rem;line-height:1.9rem;margin:1px;font-variant-numeric:tabular-nums}
- .warn{background:var(--surface);border-left:3px solid var(--marker);padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
- .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-family:var(--display);font-size:.88rem;color:var(--muted);margin:.4rem 0}
+ .warn{background:var(--surface);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
+ .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.88rem;color:var(--muted);margin:.4rem 0}
  .hscroll{overflow-x:auto}
  .weights{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
  .weights label{display:inline-flex;gap:.3rem;align-items:center}
- details{margin:.6rem 0}summary{cursor:pointer;font-family:var(--display);font-weight:600}
+ details{margin:.6rem 0}summary{cursor:pointer;font-weight:600}
  pre{background:var(--surface);padding:.7rem .9rem;overflow:auto;font-size:.85rem}
 </style>
 </head>
@@ -52,7 +52,7 @@
   <section class="block" style="border-top:0;padding-top:0">
     <div class="two">
       <div>
-        <label for="csv" class="muted" style="font-family:var(--display);font-weight:600">Draft results (CSV, one pick per line)</label>
+        <label for="csv" class="muted" style="font-weight:600">Draft results (CSV, one pick per line)</label>
         <textarea id="csv" spellcheck="false" placeholder="pick,team,player&#10;1,Team A,Nikola Jokic&#10;2,Team B,Luka Doncic"></textarea>
         <div class="controls">
           <button id="run" type="button">Run autopsy</button>

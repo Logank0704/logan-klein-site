@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patch Budget Explorer · Logan Klein</title>
 <meta name="description" content="Drag a patching budget and watch three strategies choose which vulnerabilities to fix first.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cc0000'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%231d4ed8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
  .chart svg{width:100%;height:auto;display:block}
  .layout{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
  @media(min-width:900px){.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
- .seg{display:inline-flex;border:1.5px solid var(--ink)}
+ .seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px}
  .seg button{background:transparent;color:var(--ink);padding:.45rem .8rem}
  .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
  .row2{display:grid;gap:1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:1rem 0}
- .row2 label{display:block;font-family:var(--display);font-weight:600;font-size:.95rem}
- .row2 output{color:var(--marker);font-weight:700}
+ .row2 label{display:block;font-weight:600;font-size:.95rem}
+ .row2 output{color:var(--accent);font-weight:700}
  .list{max-height:30rem;overflow:auto;border:1px solid var(--rule)}
  table{border-collapse:collapse;width:100%;font-size:.92rem}
- th{position:sticky;top:0;background:var(--surface);text-align:left;font-family:var(--display);font-size:.8rem;padding:.45rem .6rem}
+ th{position:sticky;top:0;background:var(--surface);text-align:left;font-size:.8rem;padding:.45rem .6rem}
  td{padding:.4rem .6rem;border-top:1px solid var(--rule);vertical-align:top}
- tr.in td:first-child{box-shadow:inset 3px 0 var(--marker)}
+ tr.in td:first-child{box-shadow:inset 3px 0 var(--accent)}
  tr.in{font-weight:600}
  tr:not(.in){color:var(--muted)}
- .kev{font-family:var(--display);font-size:.7rem;font-weight:700;background:var(--marker);color:#fff;padding:.05rem .35rem;margin-left:.4rem}
+ .kev{font-size:.7rem;font-weight:700;background:var(--marker);color:#fff;padding:.05rem .35rem;margin-left:.4rem}
  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
- .big{font-family:var(--display);font-weight:760;font-variation-settings:"wdth" 80;font-size:2rem;line-height:1}
+ .big{font-weight:700;letter-spacing:-.025em;font-size:2rem;line-height:1}
  .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1rem 0}
  .cmp div{background:var(--paper);padding:.8rem .9rem;cursor:pointer}
- .cmp div[aria-current=true]{box-shadow:inset 0 -3px var(--marker)}
+ .cmp div[aria-current=true]{box-shadow:inset 0 -3px var(--accent)}
  .cmp small{display:block;color:var(--muted);font-size:.85rem}
 </style>
 </head>

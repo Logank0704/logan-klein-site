@@ -51,7 +51,7 @@ const piece = (flip, href, label, svg, h3, p, stack, cta) => `
 `;
 const section = `    <section class="s" id="fun" aria-labelledby="fun-t">
       <h2 class="sec" id="fun-t">Fun projects</h2>
-      <p class="lede" style="margin:0 0 1.4rem;color:var(--muted)">Built for my fantasy basketball league, using real ${meta.season} NBA box scores.</p>
+      <p class="lede" style="margin:0;color:var(--muted)">Built for my fantasy basketball league, using real ${meta.season} NBA box scores.</p>
       <div class="work">
 ${piece(false, "/injury-ripple/", "Open Injury Ripple", wrap("Minutes gained by teammates", b1), "Injury Ripple", `Pick any upcoming NBA game and who is sitting. See which teammates and opponents are affected, and what it is worth in fantasy points. Minute shifts were tested on ${val.n_games} games the model never saw.`, "Python, JavaScript, SVG, parity-tested model · built with Claude Code", "Try it live")}${piece(true, "/draft-autopsy/", "Open Draft Autopsy", wrap("Draft pick versus finish", b2), "Draft Autopsy", "Paste a fantasy league's draft and every pick is graded against what its slot should have returned. Steals, busts, team grades and a round-by-round map.", "JavaScript, CSV import, unit-tested · built with Claude Code", "Grade a draft")}${piece(false, "/trade-lab/", "Open Trade Lab", wrap("Trade value versus lineup change", b3), "Trade Lab", `Build a trade and see rest-of-season value, category rank changes and the odds each side comes out ahead. In a backtest the projection cut error by ${gain}% versus last season's stats alone.`, "Python backtest, JavaScript, unit-tested · built with Claude Code", "Build a trade")}      </div>
     </section>

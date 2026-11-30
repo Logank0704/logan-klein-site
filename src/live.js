@@ -71,11 +71,11 @@
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "runit"; btn.textContent = "Preview here"; btn.setAttribute("aria-expanded", "false");
     let box = null;
     btn.addEventListener("click", () => {
-      if (box) { box.replaceWith(shot); box = null; btn.textContent = "Preview here"; btn.setAttribute("aria-expanded", "false"); return; }
+      if (box) { box.replaceWith(shot); box = null; p.classList.remove("open"); btn.textContent = "Preview here"; btn.setAttribute("aria-expanded", "false"); return; }
       box = document.createElement("div"); box.className = "shot live";
       const f = document.createElement("iframe"); f.src = href; f.title = "Live preview of " + name; f.loading = "lazy";
       f.addEventListener("load", () => { try { f.contentDocument.head.insertAdjacentHTML("beforeend", '<base target="_top"><style>.topbar,footer{display:none!important}</style>'); } catch (e) { /* cross-origin: leave as is */ } });
-      box.appendChild(f); shot.replaceWith(box); btn.textContent = "Close preview"; btn.setAttribute("aria-expanded", "true");
+      box.appendChild(f); shot.replaceWith(box); p.classList.add("open"); btn.textContent = "Close preview"; btn.setAttribute("aria-expanded", "true");
     });
     cta.appendChild(btn);
   });

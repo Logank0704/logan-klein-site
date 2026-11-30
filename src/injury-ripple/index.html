@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Injury Ripple · who gains when a player sits · Logan Klein</title>
 <meta name="description" content="Pick any upcoming NBA game and who is out. See where the minutes, points, rebounds and assists go on both teams.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%231d4ed8'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23d63a1f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
- select,input[type=number]{font:inherit;font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:.4rem .5rem;max-width:100%}
+ select,input[type=number]{font:inherit;font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:.4rem .5rem;max-width:100%}
  input[type=number]{width:4.2rem}
  .game{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
  .game select{min-width:min(22rem,100%)}
@@ -23,8 +23,8 @@
  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
  .chips button{background:transparent;color:var(--ink);border:1.5px solid var(--rule);padding:.3rem .55rem;font-weight:600;font-size:.9rem}
  .chips button small{color:var(--muted);font-weight:500;margin-left:.25rem}
- .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
- .chips button[aria-pressed=true] small{color:var(--surface)}
+ .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+ .chips button[aria-pressed=true] small{color:var(--paper)}
  .sankey svg,.bars svg,.cal svg{width:100%;height:auto;display:block}
  .sankey text{font-size:12px}
  .rows{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -43,7 +43,7 @@
  .wwo{display:grid;gap:.5rem;margin:.6rem 0}
  .wwo div{background:var(--surface);padding:.6rem .8rem;font-size:.95rem}
  .tabs{display:flex;gap:.4rem;margin:.6rem 0}
- .tabs button{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:8px}
+ .tabs button{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px}
  .tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
  .weights{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
  .weights label{display:inline-flex;gap:.3rem;align-items:center}

@@ -37,23 +37,23 @@ rows.forEach(([l, v], i) => { const y = 44 + i * 50, w = Math.abs(v) / m3 * 140;
 b3 += T(34, 222, `Wins on market value, ${e.A.gain < 0 ? "loses" : "gains"} on lineup`, "fill:var(--muted)");
 
 const val = rd("injury-ripple/core.json").validation, gain = Math.round((1 - proj.mse.blend / proj.mse.prior_only) * 100);
-const piece = (flip, href, label, svg, h3, p, stack, cta) => `
-        <article class="piece${flip ? " flip" : ""}">
-          <a class="shot" href="${href}" aria-label="${label}">${svg}</a>
-          <div>
-            <p class="kind">NBA analytics</p>
+const piece = (href, label, svg, h3, p, stack, cta, big, cap) => `
+        <article class="piece">
+          <p class="fig"><b>${big}</b><span>${cap}</span></p>
+          <div class="txt">
             <h3>${h3}</h3>
             <p>${p}</p>
-            <p class="stack">${stack}</p>
+            <p class="stack">NBA analytics \u00b7 ${stack}</p>
             <p class="cta"><a href="${href}">${cta}</a><a href="https://github.com/Logank0704/logan-klein-site/tree/main/src${href.replace(/\/$/, "")}">Code</a></p>
           </div>
+          <a class="shot" href="${href}" aria-label="${label}">${svg}</a>
         </article>
 `;
 const section = `    <section class="s" id="fun" aria-labelledby="fun-t">
       <h2 class="sec" id="fun-t">Fun projects</h2>
-      <p class="lede" style="margin:0;color:var(--muted)">Built for my fantasy basketball league, using real ${meta.season} NBA box scores.</p>
+      <p class="lede">Built for my fantasy basketball league, on real ${meta.season} NBA box scores. Same rule as above: each page says how far to trust it.</p>
       <div class="work">
-${piece(false, "/injury-ripple/", "Open Injury Ripple", wrap("Minutes gained by teammates", b1), "Injury Ripple", `Pick any upcoming NBA game and who is sitting. See which teammates and opponents are affected, and what it is worth in fantasy points. Minute shifts were tested on ${val.n_games} games the model never saw.`, "Python, JavaScript, SVG, parity-tested model · built with Claude Code", "Try it live")}${piece(true, "/draft-autopsy/", "Open Draft Autopsy", wrap("Draft pick versus finish", b2), "Draft Autopsy", "Paste a fantasy league's draft and every pick is graded against what its slot should have returned. Steals, busts, team grades and a round-by-round map.", "JavaScript, CSV import, unit-tested · built with Claude Code", "Grade a draft")}${piece(false, "/trade-lab/", "Open Trade Lab", wrap("Trade value versus lineup change", b3), "Trade Lab", `Build a trade and see rest-of-season value, category rank changes and the odds each side comes out ahead. In a backtest the projection cut error by ${gain}% versus last season's stats alone.`, "Python backtest, JavaScript, unit-tested · built with Claude Code", "Build a trade")}      </div>
+${piece("/injury-ripple/", "Open Injury Ripple", wrap("Minutes gained by teammates", b1), "Injury Ripple", `Pick any upcoming NBA game and who is sitting. See which teammates and opponents are affected, and what it is worth in fantasy points. Minute shifts were tested on ${val.n_games} games the model never saw.`, "Python, JavaScript, SVG, parity-tested model", "Try it live", `${Math.round(val.mse_gain.min * 100)}%`, `less squared error on minutes than assuming nobody is out, on ${val.n_games} games the model never saw`)}${piece("/draft-autopsy/", "Open Draft Autopsy", wrap("Draft pick versus finish", b2), "Draft Autopsy", "Paste a fantasy league's draft and every pick is graded against what its slot should have returned. Steals, busts, team grades and a round-by-round map.", "JavaScript, CSV import, unit-tested", "Grade a draft", `${a.picks.length}`, "picks graded against what each draft slot should return, in the demo league")}${piece("/trade-lab/", "Open Trade Lab", wrap("Trade value versus lineup change", b3), "Trade Lab", `Build a trade and see rest-of-season value, category rank changes and the odds each side comes out ahead. In a backtest the projection cut error by ${gain}% versus last season's stats alone.`, "Python backtest, JavaScript, unit-tested", "Build a trade", `${gain}%`, "less projection error than last season's stats alone, in a backtest")}      </div>
     </section>
 
 `;
